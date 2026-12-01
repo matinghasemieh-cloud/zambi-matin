@@ -1,0 +1,378 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b10;
+    color: #fff;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    overflow: hidden;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #101713;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle, rgba(20, 29, 27, 0.72), rgba(3, 5, 8, 0.94));
+}
+
+.hidden {
+    display: none !important;
+}
+
+.menu-panel,
+.shop-panel {
+    width: min(520px, 94vw);
+    padding: 38px 30px;
+    text-align: center;
+    border: 1px solid rgba(194, 166, 105, 0.35);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(22, 29, 31, 0.97), rgba(8, 12, 16, 0.98));
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+}
+
+.eyebrow {
+    color: #c5a66b;
+    letter-spacing: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 52px);
+    line-height: 1.2;
+    font-weight: 900;
+    direction: ltr;
+}
+
+h1 span {
+    display: block;
+    color: #c5a66b;
+}
+
+.subtitle {
+    color: #b6c0bf;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.character-select {
+    margin: 30px 0 22px;
+    color: #dce1df;
+}
+
+.character-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 0;
+    transition: 0.2s ease;
+}
+
+.character-btn {
+    width: 110px;
+    padding: 10px;
+    color: #d9dfdc;
+    background: #202a2b;
+    border: 1px solid #46514e;
+    border-radius: 9px;
+}
+
+.character-btn:hover,
+.character-btn.selected {
+    color: #fff;
+    border-color: #c5a66b;
+    background: #4a3c25;
+}
+
+.primary-button,
+.secondary-button {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.primary-button {
+    color: #17130b;
+    background: linear-gradient(135deg, #e1c58c, #a98143);
+}
+
+.primary-button:hover {
+    filter: brightness(1.13);
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    color: #fff;
+    background: #303b3c;
+}
+
+.controls-hint {
+    margin-top: 20px;
+    color: #84918e;
+    font-size: 11px;
+}
+
+.danger-title {
+    color: #e44b43;
+    direction: ltr;
+    margin-bottom: 18px;
+}
+
+#finalStats {
+    color: #d4d9d7;
+    margin: 18px 0;
+}
+
+#hud {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.hud-top {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.hud-box {
+    min-width: 105px;
+    padding: 10px 15px;
+    text-align: center;
+    color: #d5ddda;
+    background: rgba(5, 10, 12, 0.78);
+    border: 1px solid rgba(197, 166, 107, 0.3);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.hud-box strong {
+    color: #e3c78e;
+    margin-right: 5px;
+}
+
+.hud-bottom {
+    position: absolute;
+    bottom: 24px;
+    left: 22px;
+    right: 22px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+}
+
+.health-area {
+    width: min(260px, 42vw);
+    padding: 12px;
+    background: rgba(5, 10, 12, 0.82);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.health-bar {
+    height: 10px;
+    background: #3a2424;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 8px 0 5px;
+}
+
+#healthFill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #a52e2e, #e85a4c);
+    transition: width 0.2s;
+}
+
+.weapon-info {
+    min-width: 150px;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+    background: rgba(5, 10, 12, 0.82);
+    border: 1px solid rgba(197, 166, 107, 0.3);
+    border-radius: 9px;
+}
+
+.weapon-info strong {
+    color: #e4c98f;
+}
+
+.weapon-info span {
+    color: #c6cecb;
+    font-size: 12px;
+}
+
+.game-help {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: rgba(255,255,255,0.6);
+    font-size: 10px;
+}
+
+.stage-message,
+.pause-message {
+    position: absolute;
+    z-index: 8;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: 18px 30px;
+    color: #f0d7a4;
+    font-size: clamp(22px, 5vw, 38px);
+    font-weight: 900;
+    text-shadow: 0 4px 20px #000;
+    background: rgba(5, 9, 10, 0.7);
+    border: 1px solid rgba(197, 166, 107, 0.4);
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+.pause-message {
+    z-index: 9;
+    font-size: 30px;
+    color: #fff;
+}
+
+.pause-message small {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #c5a66b;
+}
+
+.shop-panel {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.shop-panel h2 {
+    color: #e4c98f;
+    margin-bottom: 12px;
+}
+
+.shop-panel > p {
+    color: #c8d0cc;
+    margin-bottom: 18px;
+}
+
+.weapon-list {
+    display: grid;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.weapon-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    text-align: right;
+    border: 1px solid #394443;
+    border-radius: 9px;
+    background: #172020;
+}
+
+.weapon-card strong {
+    display: block;
+    color: #e5c88c;
+}
+
+.weapon-card small {
+    display: block;
+    margin-top: 4px;
+    color: #9eaaa5;
+}
+
+.weapon-card button {
+    min-width: 85px;
+    padding: 8px;
+    border-radius: 7px;
+    color: #17130b;
+    background: #c5a66b;
+    font-weight: 800;
+}
+
+.weapon-card button:disabled {
+    color: #aaa;
+    background: #394443;
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .menu-panel,
+    .shop-panel {
+        padding: 28px 18px;
+    }
+
+    .hud-top {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        gap: 5px;
+    }
+
+    .hud-box {
+        min-width: 0;
+        flex: 1;
+        padding: 8px 4px;
+        font-size: 11px;
+    }
+
+    .hud-bottom {
+        left: 8px;
+        right: 8px;
+        bottom: 30px;
+    }
+
+    .game-help {
+        font-size: 9px;
+    }
+}

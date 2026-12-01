@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Onslaught</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main id="game">
+        <canvas id="gameCanvas"></canvas>
+
+        <section id="mainMenu" class="screen">
+            <div class="menu-panel">
+                <p class="eyebrow">SURVIVE THE NIGHT</p>
+                <h1>ZOMBIE <span>ONSLAUGHT</span></h1>
+                <p class="subtitle">برای زنده ماندن بجنگ!</p>
+
+                <div class="character-select">
+                    <p>شخصیت خود را انتخاب کن</p>
+                    <div class="character-buttons">
+                        <button class="character-btn selected" data-character="male">مرد</button>
+                        <button class="character-btn" data-character="female">زن</button>
+                    </div>
+                </div>
+
+                <button id="startButton" class="primary-button">شروع بازی</button>
+                <p class="controls-hint">
+                    حرکت: W A S D | نشانه‌گیری: ماوس | شلیک: کلیک چپ
+                </p>
+            </div>
+        </section>
+
+        <section id="gameOverScreen" class="screen hidden">
+            <div class="menu-panel">
+                <p class="eyebrow">MISSION FAILED</p>
+                <h1 class="danger-title">GAME OVER</h1>
+                <p id="finalStats">مرحله: ۱</p>
+                <button id="restartButton" class="primary-button">تلاش دوباره</button>
+                <button id="menuButton" class="secondary-button">منوی اصلی</button>
+            </div>
+        </section>
+
+        <section id="shopScreen" class="screen hidden">
+            <div class="shop-panel">
+                <h2>فروشگاه اسلحه</h2>
+                <p>سکه‌های شما: <strong id="shopCoins">۰</strong></p>
+                <div id="weaponList" class="weapon-list"></div>
+                <button id="closeShopButton" class="primary-button">بازگشت به بازی</button>
+            </div>
+        </section>
+
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div class="hud-box">مرحله: <strong id="stageValue">۱</strong></div>
+                <div class="hud-box">زامبی‌ها: <strong id="zombieValue">۰</strong></div>
+                <div class="hud-box">سکه: <strong id="coinValue">۰</strong></div>
+            </div>
+
+            <div class="hud-bottom">
+                <div class="health-area">
+                    <span>سلامتی</span>
+                    <div class="health-bar">
+                        <div id="healthFill"></div>
+                    </div>
+                    <strong id="healthValue">۱۰۰</strong>
+                </div>
+
+                <div class="weapon-info">
+                    <strong id="weaponName">کلت کمری</strong>
+                    <span id="ammoValue">∞</span>
+                </div>
+            </div>
+
+            <div class="game-help">
+                WASD حرکت | کلیک شلیک | B فروشگاه | ESC توقف
+            </div>
+        </div>
+
+        <div id="stageMessage" class="stage-message hidden"></div>
+        <div id="pauseMessage" class="pause-message hidden">بازی متوقف شد<br><small>برای ادامه ESC را بزن</small></div>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
